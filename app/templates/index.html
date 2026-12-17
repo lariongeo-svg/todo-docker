@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lista de sarcini</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #eef3f1; color: #14332b; padding: 2rem 1rem; }
+    main { max-width: 32rem; margin: auto; }
+    ul { list-style: none; padding: 0; }
+    li, .add { display: flex; gap: .5rem; align-items: center; }
+    li { border-bottom: 1px solid #b9cdc6; padding: .6rem 0; }
+    li span { flex: 1; overflow-wrap: anywhere; }
+    .done span { text-decoration: line-through; opacity: .55; }
+    input { flex: 1; font: inherit; padding: .5rem; }
+    button { font: inherit; padding: .5rem .8rem; border: 0; background: #1d6b56; color: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Lista de sarcini</h1>
+  <form class="add" method="post" action="{{ url_for('add') }}">
+    <input name="title" maxlength="200" placeholder="Ce ai de făcut?" required>
+    <button>Adaugă</button>
+  </form>
+  <ul>
+    {% for id, title, done in tasks %}
+    <li class="{{ 'done' if done }}">
+      <span>{{ title }}</span>
+      <form method="post" action="{{ url_for('toggle', task_id=id) }}">
+        <button>{{ 'Reactivează' if done else 'Gata' }}</button>
+      </form>
+      <form method="post" action="{{ url_for('delete', task_id=id) }}">
+        <button>Șterge</button>
+      </form>
+    </li>
+    {% else %}
+    <li>Nu ai nicio sarcină. Adaugă prima mai sus.</li>
+    {% endfor %}
+  </ul>
+</main>
+</body>
+</html>
